@@ -1,73 +1,78 @@
-# React + TypeScript + Vite
+# DevPulse — Developer Analytics Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Track commits, code quality, team productivity, and more with real-time GitHub integration.
 
-Currently, two official plugins are available:
+![DevPulse](https://img.shields.io/badge/DevPulse-v2.14.0-39ff14?style=flat-square&labelColor=0a0a0f)
+![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&labelColor=0a0a0f)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6?style=flat-square&labelColor=0a0a0f)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
 
-## React Compiler
+- **Landing Page** — Dark theme with neon green accents, monospace headings, developer-focused aesthetic
+- **Interactive Dashboard Demo** — Fully functional analytics with Recharts
+  - Commit frequency (bar chart)
+  - Language breakdown (donut chart)
+  - Productivity score (area chart with gradient)
+  - Daily productivity pattern (line chart)
+  - Code quality metrics (progress bars)
+  - Team leaderboard
+  - Contribution heatmap (GitHub-style)
+  - Real-time activity feed
+- **Sections** — Hero, Features, Dashboard Preview, Integrations, Pricing (3 tiers), Footer
+- **Responsive** — Fully mobile-friendly
+- **Polish** — Smooth animations, hover tooltips, glow effects, backdrop blur
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠 Tech Stack
 
-## Expanding the ESLint configuration
+- **Vite** + **React 19** + **TypeScript**
+- **Tailwind CSS v4** (dark theme)
+- **Recharts** (charts & visualizations)
+- **Lucide React** (icons)
+- **React Router** (SPA routing)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🚀 Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev       # Dev server at http://localhost:5173
+npm run build     # Build to dist/
+npm run preview   # Preview production build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📁 Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/
+│   ├── Navbar.tsx
+│   ├── Hero.tsx
+│   ├── Features.tsx
+│   ├── DashboardPreview.tsx
+│   ├── Integrations.tsx
+│   ├── Pricing.tsx
+│   └── Footer.tsx
+├── pages/
+│   └── Dashboard.tsx        # Full interactive dashboard demo
+├── data/
+│   └── mockData.ts          # Realistic mock data
+├── App.tsx                  # Landing page
+├── main.tsx                 # Router setup
+└── index.css                # Tailwind + custom utilities
+```
+
+## 📊 Dashboard Charts
+
+| Chart | Type | Data |
+|-------|------|------|
+| Commit Frequency | Bar Chart | 12-week history with commits + PRs |
+| Languages | Donut Chart | TypeScript, Python, Go, Rust, JS |
+| Productivity Score | Radial Gauge | 94.2 / 100 |
+| Weekly Trend | Area Chart | Score + lines added over 8 weeks |
+| Daily Pattern | Line Chart | Your score vs team average |
+| Contribution Heatmap | Grid | 52 weeks × 7 days |
+| Code Quality | Progress Bars | 6 metrics with trends |
+| Team Leaderboard | List | 5 members with streaks + scores |
+
+## License
+
+MIT
